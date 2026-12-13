@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "id": "agent-office",
+  "name": "@name",
+  "icon": "bot",
+  "description": "@description",
+  "keywords": "agent office agents status claude codex gemini kimi grok copilot dsh pi omp cindy hermes antigravity 3d 办公室 状态 工作台",
+  "kind": "third-party",
+  "trust": "full",
+  "version": "0.1.3",
+  "min_ihub": "0.1.0",
+  "license": "MIT",
+  "enable": {
+    "default": true
+  },
+  "faces": {
+    "routes": [
+      {
+        "method": "GET",
+        "path": "/api/agent-office/snapshot",
+        "handler": "_route_snapshot",
+        "params": [
+          {
+            "name": "hours",
+            "type": "float",
+            "required": false,
+            "default": 48.0,
+            "ge": 1,
+            "le": 720,
+            "help": "@param.hours"
+          },
+          {
+            "name": "private",
+            "type": "bool",
+            "required": false,
+            "default": false,
+            "help": "@param.private"
+          },
+          {
+            "name": "max_sessions",
+            "type": "int",
+            "required": false,
+            "default": 40,
+            "ge": 1,
+            "le": 200,
+            "help": "@param.max_sessions"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/agent-office/options",
+        "handler": "_route_options_get",
+        "params": []
+      },
+      {
+        "method": "POST",
+        "path": "/api/agent-office/options",
+        "handler": "_route_options_save"
+      },
+      {
+        "method": "POST",
+        "path": "/api/agent-office/open",
+        "handler": "_route_open"
+      },
+      {
+        "method": "GET",
+        "path": "/api/agent-office/assets/{name}",
+        "handler": "_route_asset",
+        "params": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/agent-office/icons/{name}",
+        "handler": "_route_icon",
+        "params": []
+      }
+    ],
+    "mcp": [
+      {
+        "name": "agent_office_snapshot",
+        "description": "@mcp.snapshot",
+        "handler": "mcp_snapshot",
+        "params": [
+          {
+            "name": "hours",
+            "type": "float",
+            "required": false,
+            "default": 48.0,
+            "help": "@param.hours"
+          },
+          {
+            "name": "private",
+            "type": "bool",
+            "required": false,
+            "default": false,
+            "help": "@param.private"
+          },
+          {
+            "name": "max_sessions",
+            "type": "int",
+            "required": false,
+            "default": 40,
+            "help": "@param.max_sessions"
+          }
+        ]
+      }
+    ],
+    "cli": {
+      "command": "agent-office",
+      "help": "@cli.help",
+      "subcommands": [
+        {
+          "name": "status",
+          "help": "@cli.status",
+          "handler": "_cli_status",
+          "params": [
+            {
+              "name": "hours",
+              "type": "float",
+              "required": false,
+              "default": 48.0,
+              "help": "@param.hours"
+            },
+            {
+              "name": "private",
+              "type": "bool",
+              "required": false,
+              "default": false,
+              "help": "@param.private"
+            },
+            {
+              "name": "max_sessions",
+              "type": "int",
+              "required": false,
+              "default": 40,
+              "help": "@param.max_sessions"
+            }
+          ]
+        },
+        {
+          "name": "snapshot",
+          "help": "@cli.snapshot",
+          "handler": "_cli_snapshot",
+          "params": [
+            {
+              "name": "hours",
+              "type": "float",
+              "required": false,
+              "default": 48.0,
+              "help": "@param.hours"
+            },
+            {
+              "name": "private",
+              "type": "bool",
+              "required": false,
+              "default": false,
+              "help": "@param.private"
+            },
+            {
+              "name": "max_sessions",
+              "type": "int",
+              "required": false,
+              "default": 200,
+              "help": "@param.max_sessions"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "presentation": {
+    "launcher": true,
+    "panel": "panel/index.html"
+  }
+}
