@@ -55,8 +55,8 @@ Standard overrides are honoured: `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `DSH_HOME`,
 ## Install
 
 ```bash
-ihub plugin install agent-office                     # by id, through the registry (pinned tag)
-ihub plugin install ihub-plugins/ihub-plugin-agent-office@v0.1.3   # straight from this repo
+ihub plugin install agent-office                     # by id, through the registry
+ihub plugin install ihub-plugins/ihub-plugin-agent-office   # straight from this repo's main
 ihub plugin install . --id agent-office --force      # from a local checkout
 ```
 
