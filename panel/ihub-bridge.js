@@ -121,6 +121,13 @@
     }
   })
 
+  // The workbench posts its own day/night choice on load and on every switch (`ihub:theme`).
+  window.addEventListener("message", (e) => {
+    if (e.source !== window.parent) return
+    const m = e.data
+    if (m && typeof m === "object" && m.type === "ihub:theme") setExplicitTheme(m.theme)
+  })
+
   globalThis.magpie = {
     ready,
     get theme() { return currentTheme },
