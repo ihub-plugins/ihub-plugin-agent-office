@@ -28,16 +28,16 @@ var panelFS embed.FS
 var globalScanner = newScanner()
 
 var allowedAssets = map[string]bool{
-	"style.css":       true,
-	"ihub-bridge.js":  true,
-	"agents.js":       true,
-	"model.js":        true,
-	"icons.js":        true,
-	"scene.js":        true,
-	"three.min.js":    true,
-	"scene3d.js":      true,
-	"app.js":          true,
-	"icon.svg":        true,
+	"style.css":      true,
+	"ihub-bridge.js": true,
+	"agents.js":      true,
+	"model.js":       true,
+	"icons.js":       true,
+	"scene.js":       true,
+	"three.min.js":   true,
+	"scene3d.js":     true,
+	"app.js":         true,
+	"icon.svg":       true,
 }
 
 var assetTypes = map[string]string{
@@ -248,22 +248,22 @@ var guiApps = map[string]string{
 }
 
 var cliResumeArgs = map[string][]string{
-	"claude":     {"claude", "--resume"},
-	"codex":      {"codex", "resume"},
-	"opencode":   {"opencode", "--session"},
-	"gemini":     {"gemini", "--resume"},
-	"qwen":       {"qwen", "--resume"},
-	"pi":         {"pi", "--session"},
-	"copilot":    {"copilot", "--resume"},
-	"kimi":       {"kimi", "--session"},
-	"grok":       {"grok", "--resume"},
-	"omp":        {"omp", "--resume"},
-	"dsh":        {"dsh", "--resume"},
-	"hermes":     {"hermes", "--resume"},
-	"qoder":      {"qoder", "--resume"},
-	"qoder-cn":   {"qoder-cn", "--resume"},
-	"workbuddy":  {"workbuddy", "--resume"},
-	"codebuddy":  {"codebuddy", "--resume"},
+	"claude":    {"claude", "--resume"},
+	"codex":     {"codex", "resume"},
+	"opencode":  {"opencode", "--session"},
+	"gemini":    {"gemini", "--resume"},
+	"qwen":      {"qwen", "--resume"},
+	"pi":        {"pi", "--session"},
+	"copilot":   {"copilot", "--resume"},
+	"kimi":      {"kimi", "--session"},
+	"grok":      {"grok", "--resume"},
+	"omp":       {"omp", "--resume"},
+	"dsh":       {"dsh", "--resume"},
+	"hermes":    {"hermes", "--resume"},
+	"qoder":     {"qoder", "--resume"},
+	"qoder-cn":  {"qoder-cn", "--resume"},
+	"workbuddy": {"workbuddy", "--resume"},
+	"codebuddy": {"codebuddy", "--resume"},
 }
 
 // startDetached is overridable in tests so unit tests never launch real GUI apps or terminals.

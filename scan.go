@@ -31,12 +31,12 @@ const (
 )
 
 var (
-	codexUUIDRe  = regexp.MustCompile(`(?i)-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:_[^.]*)?\.jsonl$`)
-	piPrefixRe   = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}T[^_]+_`)
-	pidJSONRe    = regexp.MustCompile(`^\d+\.json$`)
-	jsonlStemRe  = regexp.MustCompile(`\.jsonl?$`)
-	errExtTail   = errors.New("extended committed tail")
-	errFileGrew  = errors.New("session file changed while opening")
+	codexUUIDRe = regexp.MustCompile(`(?i)-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:_[^.]*)?\.jsonl$`)
+	piPrefixRe  = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}T[^_]+_`)
+	pidJSONRe   = regexp.MustCompile(`^\d+\.json$`)
+	jsonlStemRe = regexp.MustCompile(`\.jsonl?$`)
+	errExtTail  = errors.New("extended committed tail")
+	errFileGrew = errors.New("session file changed while opening")
 )
 
 var midturnPhases = map[string]bool{"thinking": true, "tool": true, "approval": true, "ask": true}
@@ -94,15 +94,21 @@ func defaultSources() []sourceSpec {
 	out := []sourceSpec{
 		{Agent: "claude", Kind: "claude", Root: filepath.Join(claude, "projects"), Depth: 1, Match: isJSONLName, Live: filepath.Join(claude, "sessions")},
 		{Agent: "claude", Kind: "claude", Root: filepath.Join(claude, "projects"), Depth: 3, Subagent: true,
-			Match: func(n, p string) bool { return strings.HasSuffix(n, ".jsonl") && filepath.Base(filepath.Dir(p)) == "subagents" }},
+			Match: func(n, p string) bool {
+				return strings.HasSuffix(n, ".jsonl") && filepath.Base(filepath.Dir(p)) == "subagents"
+			}},
 		{Agent: "codex", Kind: "codex", Root: filepath.Join(codex, "sessions"), Depth: 3,
 			Match: func(n, _ string) bool { return strings.HasPrefix(n, "rollout-") && strings.HasSuffix(n, ".jsonl") }},
 		{Agent: "dsh", Kind: "dsh", Root: filepath.Join(dsh, "sessions"), Depth: 2,
 			Match: func(n, _ string) bool { return n == "session.v4.jsonl.zstd" || n == "session.v4.jsonl" }},
 		{Agent: "gemini", Kind: "gemini", Root: homeDir(".gemini", "tmp"), Depth: 2,
-			Match: func(n, _ string) bool { return strings.HasPrefix(n, "session-") && (strings.HasSuffix(n, ".json") || strings.HasSuffix(n, ".jsonl")) }},
+			Match: func(n, _ string) bool {
+				return strings.HasPrefix(n, "session-") && (strings.HasSuffix(n, ".json") || strings.HasSuffix(n, ".jsonl"))
+			}},
 		{Agent: "qwen", Kind: "gemini", Root: homeDir(".qwen", "tmp"), Depth: 2,
-			Match: func(n, _ string) bool { return strings.HasPrefix(n, "session-") && (strings.HasSuffix(n, ".json") || strings.HasSuffix(n, ".jsonl")) }},
+			Match: func(n, _ string) bool {
+				return strings.HasPrefix(n, "session-") && (strings.HasSuffix(n, ".json") || strings.HasSuffix(n, ".jsonl"))
+			}},
 		{Agent: "pi", Kind: "pi", Root: filepath.Join(pi, "sessions"), Depth: 1, Match: isJSONLName},
 		{Agent: "omp", Kind: "pi", Root: filepath.Join(omp, "agent", "sessions"), Depth: 1, Match: isJSONLName},
 	}
@@ -844,18 +850,18 @@ type codexTitleState struct {
 }
 
 type Scanner struct {
-	days           float64
-	maxSessions    int
-	zstdMaxBytes   int64
-	zstdEveryMS    int64
-	customSources  []sourceSpec
-	hasCustom      bool
-	includeSQLite  bool
-	sqlite         *sqliteScanner
-	files          map[string]*fileCache
-	procs          *processTracker
-	titleCache     *codexTitleState
-	mu             sync.Mutex
+	days          float64
+	maxSessions   int
+	zstdMaxBytes  int64
+	zstdEveryMS   int64
+	customSources []sourceSpec
+	hasCustom     bool
+	includeSQLite bool
+	sqlite        *sqliteScanner
+	files         map[string]*fileCache
+	procs         *processTracker
+	titleCache    *codexTitleState
+	mu            sync.Mutex
 }
 
 func newScanner() *Scanner {

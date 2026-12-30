@@ -632,16 +632,16 @@ func copyStringAnyMap(src map[string]any) map[string]any {
 }
 
 type sessionReader struct {
-	kind      string
-	base      map[string]any
-	session   map[string]any
-	tracker   *sessionTracker
+	kind       string
+	base       map[string]any
+	session    map[string]any
+	tracker    *sessionTracker
 	hasSidecar bool
-	metadata  any
-	usage     any
-	hasUsage  bool
-	consume   func(map[string]any)
-	usageDays map[string][2]float64
+	metadata   any
+	usage      any
+	hasUsage   bool
+	consume    func(map[string]any)
+	usageDays  map[string][2]float64
 }
 
 func newSessionReader(kind, agent, sessionID string, subagent bool, meta, usage any, nowMs int64) (*sessionReader, error) {
@@ -898,4 +898,3 @@ func maxInt(a, b int) int {
 	}
 	return b
 }
-

@@ -13,34 +13,30 @@ import (
 const configName = "agent-office.json"
 
 var defaultOptions = map[string]any{
-	"mode":            "office",
-	"dim":             "3d",
-	"scene":           "office",
-	"quality":         "medium",
-	"demo":            false,
-	"showDone":        true,
-	"hideAfter":       "6h",
-	"text":            true,
-	"remote":          false,
-	"agents":          []string{},
-	"showSub":         true,
-	"showIdle":        true,
-	"side":            false,
-	"sideV":           2,
-	"lang":            "auto",
-	"cleared":         map[string]any{},
+	"mode":             "office",
+	"dim":              "3d",
+	"scene":            "office",
+	"quality":          "medium",
+	"demo":             false,
+	"showDone":         true,
+	"hideAfter":        "6h",
+	"text":             true,
+	"remote":           false,
+	"agents":           []string{},
+	"showSub":          true,
+	"showIdle":         true,
+	"side":             false,
+	"sideV":            2,
+	"lang":             "auto",
+	"cleared":          map[string]any{},
 	"approvalAfterSec": 90,
 }
 
-func configDir() string {
-	if explicit := strings.TrimSpace(os.Getenv("IHUB_SETTINGS_FILE")); explicit != "" {
-		return filepath.Dir(expandHomePath(explicit))
-	}
-	return kit.ConfigRoot()
-}
-
 func configPath() string {
-	return filepath.Join(configDir(), configName)
+	if explicit := strings.TrimSpace(os.Getenv("IHUB_SETTINGS_FILE")); explicit != "" {
+		return expandHomePath(explicit)
+	}
+	return pluginDataPath(configName)
 }
 
 func expandHomePath(p string) string {
@@ -203,7 +199,7 @@ func saveOptions(patch map[string]any) map[string]any {
 var themeLineRe = regexp.MustCompile(`(?i)^\s*theme\s*:\s*["']?(dark|light)["']?\s*(?:#.*)?$`)
 
 func hostTheme() string {
-	raw, err := os.ReadFile(filepath.Join(configDir(), "wall.yaml"))
+	raw, err := os.ReadFile(filepath.Join(kit.ConfigRoot(), "ihub.yaml"))
 	if err != nil {
 		return "dark"
 	}
@@ -214,4 +210,21 @@ func hostTheme() string {
 		}
 	}
 	return "dark"
+}
+
+func pluginDataPath(fileName string) string {
+	dir := strings.TrimSpace(os.Getenv("IHUB_DATA_DIR"))
+	if dir == "" {
+		dir = filepath.Join(kit.ConfigRoot(), "data", "agent-office")
+	}
+	target := filepath.Join(dir, fileName)
+	if _, err := os.Stat(target); os.IsNotExist(err) {
+		legacy := filepath.Join(kit.ConfigRoot(), fileName)
+		if fi, lerr := os.Stat(legacy); lerr == nil && !fi.IsDir() {
+			if os.MkdirAll(filepath.Dir(target), 0o755) == nil {
+				_ = os.Rename(legacy, target)
+			}
+		}
+	}
+	return target
 }

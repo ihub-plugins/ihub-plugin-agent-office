@@ -113,7 +113,9 @@ func TestScannerIncrementalZstdGeminiAndTruncateWitness(t *testing.T) {
 	compressZ := func(s string) {
 		var buf bytes.Buffer
 		w, err := zstd.NewWriter(&buf)
-		if err != nil { t.Fatal(err) }
+		if err != nil {
+			t.Fatal(err)
+		}
 		_, _ = w.Write([]byte(s))
 		_ = w.Close()
 		if err := os.WriteFile(dshPath, buf.Bytes(), 0o644); err != nil {
@@ -249,7 +251,9 @@ func TestScannerProcessOrphanAndSidecarsAndCodexIndex(t *testing.T) {
 	srcs := []sourceSpec{
 		{Agent: "claude", Kind: "claude", Root: projDir, Depth: 1, Live: liveDir, Match: isJSONLName},
 		{Agent: "kimi", Kind: "kimi", Root: filepath.Join(root, "kimi", "sessions"), Depth: 4, Match: func(n, _ string) bool { return n == "wire.jsonl" },
-			Meta: func(path string) string { return filepath.Join(filepath.Dir(filepath.Dir(filepath.Dir(path))), "state.json") }},
+			Meta: func(path string) string {
+				return filepath.Join(filepath.Dir(filepath.Dir(filepath.Dir(path))), "state.json")
+			}},
 		{Agent: "codex", Kind: "codex", Root: filepath.Join(codexHome, "sessions"), Depth: 3,
 			Match: func(n, _ string) bool { return strings.HasPrefix(n, "rollout-") && strings.HasSuffix(n, ".jsonl") }},
 	}

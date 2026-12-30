@@ -18,6 +18,9 @@ func TestOptionsDefaultsCorruptAndSave(t *testing.T) {
 	}
 
 	// Corrupt JSON fails closed on text privacy.
+	if err := os.MkdirAll(filepath.Dir(configPath()), 0o755); err != nil {
+		t.Fatal(err)
+	}
 	if err := os.WriteFile(configPath(), []byte("{broken"), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -87,7 +90,7 @@ func TestHostTheme(t *testing.T) {
 	if hostTheme() != "dark" {
 		t.Fatal("default theme should be dark")
 	}
-	wall := filepath.Join(configDir(), "wall.yaml")
+	wall := filepath.Join(os.Getenv("IHUB_CONFIG_DIR"), "ihub.yaml")
 	if err := os.WriteFile(wall, []byte("wall:\n  other: 1\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}

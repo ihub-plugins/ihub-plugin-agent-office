@@ -78,7 +78,7 @@ func TestHTTPSnapshotOptionsAssetsAndSettings(t *testing.T) {
 			t.Fatalf("expected 400 for %s, got %d", u, rec.Code)
 		}
 	}
-	if err := os.WriteFile(filepath.Join(configDir(), "wall.yaml"), []byte("theme: light\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(os.Getenv("IHUB_CONFIG_DIR"), "ihub.yaml"), []byte("theme: light\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	rec, snap := doJSON(h, "GET", "/api/agent-office/snapshot?hours=48&private=False&max_sessions=40", nil)
