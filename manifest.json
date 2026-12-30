@@ -1,6 +1,6 @@
 {
   "id": "agent-office",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "name": {
     "en": "Agent Office",
     "zh-CN": "Agent 办公室"
@@ -10,7 +10,9 @@
     "zh-CN": "实时 3D/2D Agent 办公室与分组工作台，直读本机各编码 Agent 会话"
   },
   "icon": "bot",
-  "command": ["./agent-office"],
+  "command": [
+    "./agent-office"
+  ],
   "transport": "auto",
   "panel": "panel",
   "cache_ttl_seconds": 15,
