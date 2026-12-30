@@ -1,0 +1,75 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  :root { color-scheme: dark light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2px 1px 0; color: #e6e8ea; background: transparent;
+    font: 12px/1.35 system-ui, -apple-system, "PingFang SC", sans-serif;
+    -webkit-font-smoothing: antialiased; overflow: hidden;
+    display: flex; flex-direction: column; height: 100vh; justify-content: space-between;
+  }
+  body.light { color: #14181d; }
+  .counts { display: flex; align-items: baseline; gap: 14px; }
+  .stat { display: flex; align-items: baseline; gap: 5px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; align-self: center; }
+  .dot.need { background: #a855f7; }
+  .dot.work { background: #3b82f6; }
+  .dot.done { background: #22c55e; }
+  .num { font-size: 24px; font-weight: 400; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+  .lbl { font-size: 11px; color: #93a0ad; }
+  body.light .lbl, body.light .sub { color: #5c6773; }
+  .list { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 6px; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pill { font-size: 10px; padding: 1px 5px; border-radius: 99px; background: rgba(148,163,184,.16); color: inherit; flex: 0 0 auto; }
+  .pill.need { background: rgba(168,85,247,.22); color: #c084fc; }
+  .pill.work { background: rgba(59,130,246,.22); color: #60a5fa; }
+  .title { overflow: hidden; text-overflow: ellipsis; color: inherit; opacity: .9; }
+  .sub { font-size: 11.5px; color: #93a0ad; }
+</style>
+<div class="counts">
+  <div class="stat"><i class="dot need"></i><span class="num" id="nNeed">0</span><span class="lbl" id="lNeed"></span></div>
+  <div class="stat"><i class="dot work"></i><span class="num" id="nWork">0</span><span class="lbl" id="lWork"></span></div>
+  <div class="stat"><i class="dot done"></i><span class="num" id="nDone">0</span><span class="lbl" id="lDone"></span></div>
+</div>
+<div class="list" id="list"></div>
+<script>
+  const $ = (id) => document.getElementById(id)
+  const paint = (msg) => {
+    const d = msg.data || {}
+    document.body.classList.toggle('light', msg.theme === 'light')
+    const L = d.labels || {}
+    $('nNeed').textContent = String(d.need ?? 0)
+    $('nWork').textContent = String(d.work ?? 0)
+    $('nDone').textContent = String(d.done ?? 0)
+    $('lNeed').textContent = L.need || 'Need'
+    $('lWork').textContent = L.work || 'Working'
+    $('lDone').textContent = L.done || 'Done'
+    const list = $('list')
+    list.innerHTML = ''
+    const items = Array.isArray(d.items) ? d.items : []
+    if (!items.length) {
+      const p = document.createElement('div')
+      p.className = 'sub'
+      p.textContent = L.quiet || ''
+      list.append(p)
+      return
+    }
+    for (const it of items.slice(0, 3)) {
+      const row = document.createElement('div')
+      row.className = 'row'
+      const pill = document.createElement('span')
+      pill.className = 'pill ' + (it.bucket || '')
+      pill.textContent = it.agent || ''
+      const title = document.createElement('span')
+      title.className = 'title'
+      title.textContent = it.title || ''
+      row.append(pill, title)
+      list.append(row)
+    }
+  }
+  addEventListener('message', (event) => {
+    const msg = event.data
+    if (!msg || msg.type !== 'ihub:cell') return
+    paint(msg)
+  })
+</script>

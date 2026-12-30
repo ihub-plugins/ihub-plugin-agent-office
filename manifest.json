@@ -1,0 +1,31 @@
+{
+  "id": "agent-office",
+  "version": "1.0.0",
+  "name": {
+    "en": "Agent Office",
+    "zh-CN": "Agent 办公室"
+  },
+  "description": {
+    "en": "Live 3D/2D office and activity workbench for your local coding agents",
+    "zh-CN": "实时 3D/2D Agent 办公室与分组工作台，直读本机各编码 Agent 会话"
+  },
+  "icon": "bot",
+  "command": ["./agent-office"],
+  "transport": "auto",
+  "panel": "panel",
+  "cache_ttl_seconds": 15,
+  "idle_timeout_seconds": 180,
+  "api_prefixes": [
+    "/api/agent-office"
+  ],
+  "tiles": [
+    {
+      "id": "cells",
+      "title": {
+        "en": "Agent Office",
+        "zh-CN": "Agent 办公室"
+      },
+      "path": "/tile/cells"
+    }
+  ]
+}

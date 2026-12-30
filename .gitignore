@@ -1,0 +1,4 @@
+dist/
+*.test
+agent-office
+.DS_Store
