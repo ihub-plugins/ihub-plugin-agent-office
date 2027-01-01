@@ -10,6 +10,7 @@
     "zh-CN": "实时 3D/2D Agent 办公室与分组工作台，直读本机各编码 Agent 会话"
   },
   "icon": "bot",
+  "app_icon": "icon.svg",
   "command": [
     "./agent-office"
   ],
