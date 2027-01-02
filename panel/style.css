@@ -25,6 +25,7 @@ button { font: inherit; color: inherit; }
 body.panel, .card { background: none; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 h1 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
+h1 .app-icon { width: 30px; height: 30px; flex: none; display: block; border-radius: 8px; }
 .eyes { display: inline-flex; gap: 2px; }
 .eyes i { width: 11px; height: 13px; border-radius: 50%; background: #fff; border: 1.5px solid #1f2937; position: relative; }
 .eyes i::after { content: ""; position: absolute; width: 5px; height: 6px; border-radius: 50%; background: #1f2937; left: 1px; top: 3px; animation: look 6s infinite; }
